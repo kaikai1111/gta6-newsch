@@ -16,7 +16,8 @@ ADS = False  # AdSense に合格したら True にして、下の ad() に広告
 # 旧: 全自動広告枠(成人向けサイト専用でアダルト広告が出るため 2026-12-08 停止) id=e9285b71b89d3a591bff6879594fa157
 NINJA_AUTO = ''
 # 一般サイト向け スマホ下オーバーレイ320x50（アダルト・出会い等を表示しない）2026-12-08
-NINJA_BODY = '<script src="https://adm.shinobi.jp/s/90cc7c566321a597870a8acf8da79f9d"></script>'
+# PC(幅1024px以上)=右サイド固定160x600 id 523f5375… / スマホ=下オーバーレイ320x50 id 90cc7c56…（どちらも一般・アダルト除外）
+NINJA_BODY = '<script>document.write(\'<script src="https://adm.shinobi.jp/s/\'+(window.matchMedia("(min-width:1024px)").matches?"523f5375fecdb147b3529668b5b949c3":"90cc7c566321a597870a8acf8da79f9d")+\'"><\\/script>\');</script>'
 
 CATS = [("news", "最新情報"), ("release", "発売日・価格"), ("spec", "対応機種"),
         ("trivia", "雑学"), ("origin", "元ネタ解説")]
