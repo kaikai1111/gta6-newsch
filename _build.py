@@ -13,7 +13,10 @@ NAME = "GTA6ニュース速報まとめ"
 CH = "https://www.youtube.com/@%E3%81%82%E3%81%A4%E3%81%BE%E3%82%8C%E3%82%B2%E3%83%BC%E3%83%A0%E5%A4%A9%E5%9B%BD"
 ADS = False  # AdSense に合格したら True にして、下の ad() に広告コードを入れる
 # 忍者AdMax 自動広告（全ページの <head> に入る）。外すときは "" にする
-NINJA_AUTO = '<script async src="https://adm.shinobi.jp/st/auto.js" data-admax-id="e9285b71b89d3a591bff6879594fa157"></script>'  # 2026-12-08 再開（AdSenseは見送り）
+# 旧: 全自動広告枠(成人向けサイト専用でアダルト広告が出るため 2026-12-08 停止) id=e9285b71b89d3a591bff6879594fa157
+NINJA_AUTO = ''
+# 一般サイト向け スマホ下オーバーレイ320x50（アダルト・出会い等を表示しない）2026-12-08
+NINJA_BODY = '<script src="https://adm.shinobi.jp/s/90cc7c566321a597870a8acf8da79f9d"></script>'
 
 CATS = [("news", "最新情報"), ("release", "発売日・価格"), ("spec", "対応機種"),
         ("trivia", "雑学"), ("origin", "元ネタ解説")]
@@ -136,6 +139,7 @@ def head(title, desc, path, cur=None, og_image=None, og_type="website"):
 <!-- AdSense（2026-12-08 見送り）: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9161131810938784" crossorigin="anonymous"></script> -->
 </head>
 <body id="top">
+{NINJA_BODY}
 <div class="topbar">GTA6の最新情報を毎日ショートでお届け！</div>
 <header class="hero">
   <a class="logo" href="index.html">GTA6ニュース速報</a>
